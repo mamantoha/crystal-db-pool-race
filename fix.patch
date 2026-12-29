@@ -1,0 +1,25 @@
+--- a/src/db/pool.cr	2026-12-29 14:41:14
++++ b/src/db/pool.cr	2026-12-29 14:41:14
+@@ -118,7 +118,7 @@
+                        if can_increase_pool?
+                          @inflight += 1
+                          begin
+-                           r = unsync { build_resource }
++                           r = unsync { build_resource(idle: false) }
+                          ensure
+                            @inflight -= 1
+                          end
+@@ -236,11 +236,11 @@
+       @idle.delete(resource)
+     end
+ 
+-    private def build_resource : T
++    private def build_resource(idle : Bool = true) : T
+       resource = @factory.call
+       sync do
+         @total << resource
+-        @idle << resource
++        @idle << resource if idle
+       end
+       resource
+     end

@@ -1,0 +1,18 @@
+name: crystal-db-pool-race
+version: 0.1.0
+
+description: Reproduces a race in DB::Pool#checkout when the pool grows on more than one thread.
+
+crystal: ">= 1.22.0"
+
+dependencies:
+  db:
+    github: crystal-lang/crystal-db
+    version: 0.15.0
+  pg:
+    github: will/crystal-pg
+    version: 0.32.0
+
+targets:
+  repro:
+    main: src/repro.cr
