@@ -2,6 +2,8 @@
 
 This program reproduces a race in `DB::Pool#checkout` of [crystal-db](https://github.com/crystal-lang/crystal-db). When the pool grows and fibers run on more than one thread, `checkout` can give one connection to two fibers. The two fibers then use one PostgreSQL socket at the same time.
 
+Reported in [crystal-lang/crystal-db#238](https://github.com/crystal-lang/crystal-db/issues/238).
+
 ## Requirements
 
 - Crystal 1.22 or later. Execution contexts are on by default, so no build flag is necessary.
